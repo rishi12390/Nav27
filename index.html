@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navjot ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:'Comic Sans MS', cursive;
+background:#ff4d6d;
+overflow:hidden;
+color:white;
+}
+
+/* Slide system */
+.slide{
+position:absolute;
+width:100%;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+transition:0.6s;
+}
+
+.hidden{
+left:100%;
+}
+
+.next{
+position:absolute;
+right:20px;
+bottom:30px;
+font-size:35px;
+cursor:pointer;
+background:white;
+color:#ff4d6d;
+border-radius:50%;
+width:50px;
+height:50px;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* Hanging hearts */
+.hanging{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+text-align:center;
+font-size:25px;
+}
+
+/* White card */
+.card{
+background:white;
+color:#ff4d6d;
+padding:20px;
+border-radius:20px;
+width:80%;
+max-width:350px;
+text-align:center;
+}
+
+/* Photo heart frame */
+.photo-frame{
+padding:10px;
+border:8px solid white;
+border-radius:20px;
+margin:20px 0;
+}
+
+.photo-frame img{
+width:200px;
+height:200px;
+object-fit:cover;
+border-radius:15px;
+}
+
+/* Envelope */
+.envelope{
+width:120px;
+height:80px;
+background:white;
+position:relative;
+cursor:pointer;
+margin-top:20px;
+}
+
+.envelope:before{
+content:'';
+position:absolute;
+top:-40px;
+left:0;
+width:0;
+height:0;
+border-left:60px solid transparent;
+border-right:60px solid transparent;
+border-bottom:40px solid white;
+}
+
+.letter{
+display:none;
+background:white;
+color:black;
+padding:15px;
+border-radius:15px;
+margin-top:15px;
+width:80%;
+max-width:350px;
+}
+
+/* Floating hearts */
+.heart{
+position:fixed;
+bottom:-10px;
+font-size:20px;
+animation:float 6s linear infinite;
+opacity:0.7;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Slide 1 -->
+<div class="slide" id="slide1">
+<div class="hanging">❤️ ❤️ ❤️ ❤️ ❤️</div>
+<h1>Happy Valentine’s Day,<br>Navjot 💖</h1>
+<div class="next" onclick="nextSlide(2)">➜</div>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide hidden" id="slide2">
+<h1>You + Me Forever 💞</h1>
+
+<div class="photo-frame">
+<img src="https://images.unsplash.com/photo-1516589091380-5d8e87df6995">
+</div>
+
+<h2>XOXO 💋</h2>
+
+<div class="next" onclick="nextSlide(3)">➜</div>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide hidden" id="slide3">
+<div class="card">
+<h2>I Love...</h2>
+<p>1. Your Eyes 👀</p>
+<p>2. Your Smile 😊</p>
+<p>3. YOU ❤️</p>
+</div>
+<div class="next" onclick="nextSlide(4)">➜</div>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide hidden" id="slide4">
+<h2>Click Me 💌</h2>
+
+<div class="envelope" onclick="openLetter()"></div>
+
+<div class="letter" id="letter">
+To the love of my life, Navjot ❤️<br><br>
+You make my life so meaningful and beautiful.
+I am so lucky to call you mine.
+I will always choose you.
+</div>
+
+<div class="next" onclick="nextSlide(5)">➜</div>
+</div>
+
+<!-- Slide 5 -->
+<div class="slide hidden" id="slide5">
+<h1>Flowers For You 🌹</h1>
+
+<div class="card">
+<p>I will always love you.</p>
+<p>You are the best part of my life.</p>
+<p>I can’t imagine life without you.</p>
+</div>
+</div>
+
+<script>
+
+/* Slide change */
+function nextSlide(num){
+document.querySelectorAll('.slide').forEach(s=>s.classList.add('hidden'));
+document.getElementById("slide"+num).classList.remove('hidden');
+}
+
+/* Open letter */
+function openLetter(){
+document.getElementById("letter").style.display="block";
+}
+
+/* Floating hearts */
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*4+4)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},6000);
+},700);
+
+</script>
+
+</body>
+</html>
